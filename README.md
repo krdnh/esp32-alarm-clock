@@ -30,6 +30,25 @@ driven by `millis()`.
 The buttons connect the pin to GND; the internal pull-ups are used
 (`INPUT_PULLUP`). The LED needs a series resistor (about 220–330 Ω).
 
+### Wiring
+
+![Wiring diagram](docs/wiring.png)
+
+```text
+ESP32                          Component
+──────────────────────────────────────────────────────────
+3V3      ───────────────────── TM1637 VCC
+GND      ───────────────────── TM1637 GND
+GPIO 18  ───────────────────── TM1637 CLK
+GPIO 19  ───────────────────── TM1637 DIO
+
+GPIO 21  ────── [ SET ] ────── GND
+GPIO 22  ────── [  +  ] ────── GND
+
+GPIO 23  ── 220 Ω ── (A) LED (K) ── GND
+GPIO 26  ── (+) Buzzer (−) ──────── GND
+```
+
 ## Controls
 
 | Where                 | Action           | Result                                       |
